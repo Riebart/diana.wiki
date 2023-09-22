@@ -1,0 +1,51 @@
+Messaging implementation in Diana is broken into three parts:
+
+- Marshalling
+- Encoding
+- Transport
+
+As of 2023-09, all 3 parts are implemented from scratch and, roughly, are:
+
+- Marshalling
+  - Message structures are implemented 3 times: in C++ (unisim) with a slightly modified copy used for the Unreal Engine client, C# (2D client), and Python (object sim). Message structures construct themselves by decoding message payloads from the network.
+- Encoding
+  - Encoding uses bson, via the standard Python library, a custom implementation of a subset of the bson spec in C#, and a similar implementation (header-only) in C++.
+- Transport
+  - All transport is done over TCP, and Python and C++ both use an implementation of a multithreaded, multiplexed TCP socket server.
+
+## Design Goals
+
+The following design goals are written after the implementation, as of 2023-09, and are intended to guide the implementation of messaging components going forward.
+
+Messages carry data and commands between components, and so any implementation of the messaging stack should be
+
+- lightweight to create, send, and receive
+- computationally and semantically atomic
+  - A message should contain all information required to complete the operation communicated, and should be unambiguously actionable (or not actionable) regardless of the state of the receiver
+  - A message should arrive intact and complete, or not at all
+
+### Marshalling
+
+#### Define once
+
+Message marshalling and structure code should appear exactly once as the authoritative structure of messages, and code generation to generate the implementation code should use that as input.
+
+This may be done through code generation, a single implementation exposed as an interface to other languages, etc...
+
+#### Stability and versioning of interface
+
+Message libraries should be somewhat backwards compatible, and versioning of the message definition source should be possible with semantic versioning, ensuring that compatibility can be maintained between clients.
+
+### Encoding
+
+#### Flexible to length, data types
+
+Messages when encoded should be unconstrained by length, supporting messages that are megabytes or larger in size. Most messages will be small, but it is conceivable that entire art assets (textures, models, UI elements, etc...) may be shared via messages.
+
+#### Support optional elements
+
+Messages must be semantically atomic and complete, forcing all necessary context to be in a single message. However, a message need not always supply all elements. Consider the following examples:
+
+### Transport
+
+## Function Requirements

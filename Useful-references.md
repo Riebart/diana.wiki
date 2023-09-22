@@ -1,0 +1,1 @@
+- https://stackoverflow.com/questions/64777768/easy-way-to-cout-any-struct-in-c

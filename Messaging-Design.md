@@ -42,7 +42,7 @@ Message libraries should be somewhat backwards compatible, and versioning of the
 
 Messages when encoded should be unconstrained by length, supporting messages that are megabytes or larger in size. Most messages will be small, but it is conceivable that entire art assets (textures, models, UI elements, etc...) may be shared via messages.
 
-#### Support optional elements
+#### OPEN DISCUSSION: Support optional elements, large numbers of message types, or message transaction groups
 
 Messages must be semantically atomic and complete, forcing all necessary context to be in a single message. However, a message need not always supply all elements. Consider the following examples:
 
@@ -61,6 +61,23 @@ This could also be done as two messages
 
 UpdatePhysicalProperties would accept all possible physical properties to update, but not require any. This would allow for updating all necessary properties at the same time.
 
+This could also be done by supporting large numbers of message types and transaction grouping, ensuring that processing of multiple messages happens in a single physics tick.
+
+The simplest solution is to have optional properties in single messages, as that guarantees atomic handling for common flows.- The other two options require that the message marshalling implementation be able to handle new message added with little to no effort or work.
+
 ### Transport
 
-## Function Requirements
+#### Resistant to accidental corruption
+
+#### Support parallelizing across clients
+
+#### 
+
+## Proposal
+
+- Message structures defined in YAML.
+- Message marshalling implemented in C++
+- Message structures implemented in C++, code-generated from YAML by Python
+- Message encoding implemented as both
+  - bson encoding (for backwards compatibility)
+  - binary encoding (for modern clients)

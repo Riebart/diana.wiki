@@ -46,6 +46,21 @@ Messages when encoded should be unconstrained by length, supporting messages tha
 
 Messages must be semantically atomic and complete, forcing all necessary context to be in a single message. However, a message need not always supply all elements. Consider the following examples:
 
+A ship jettisons a piece of cargo, or a shuttle, in a direction with a velocity. The ship then needs to update it's mass, create a new object with a velocity and mass moving to represent the jettisoned item, and update the ship's velocity for conservation of momentum. To do this, we could have 3 message types:
+
+  - UpdateMass
+  - UpdateVelocity
+  - Spawn
+
+Since the two property messages are sent separately, there is no guarantee they will be applied at the same point in time (in the same tick). This may not be an issue in this example though.
+
+This could also be done as two messages
+
+  - UpdatePhysicalProperties
+  - Spawn
+
+UpdatePhysicalProperties would accept all possible physical properties to update, but not require any. This would allow for updating all necessary properties at the same time.
+
 ### Transport
 
 ## Function Requirements

@@ -47,6 +47,18 @@ WiP (x3)
 
 Displays the last scan data
 
+
+## match
+
+Directs the ship's computer to try to match the relative velocity of another object
+
+Usage
+`match [targetID]`
+
+With no target ID, displays the current status of the match.
+
+Any setting to thrust will disable match.
+
 ## orient
 
 Change the desired orientation of the ship. For now, instantaneous

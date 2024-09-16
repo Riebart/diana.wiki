@@ -61,17 +61,9 @@ Sets the desired orientation to x,y,z and optionally up, relative to current ori
 Perform a sensor scan
 
 Usage 
-`scan [-m] [-p power] [-o object] [-a array]`
+`scan [-p power] [-o object] [-a array]`
 
 ### Options
-
-#### -m (monitor)
-
-Enable/disable the real-time monitoring of scan results. If enabled, everytime a scan returns an object, a notice is pushed to the console like
-
-`Scan returned object <Short ID>, <Long ID> at <X,Y,Z>`
-
-Should maybe be controlled by different command/flags?
 
 #### -p power
 
@@ -79,7 +71,7 @@ Specify the power to scan with. If omitted, max power is used
 
 #### -o object
 
-Specify which object to scan. Automatically narrows the scan to obtain maxmium information from the object. If omitted, preforms a general scan
+Specify which object to scan. Automatically narrows the scan to obtain maximum information from the object. If omitted, preforms a general scan
 
 #### -a array
 
